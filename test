@@ -1,0 +1,1861 @@
+  <!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>דרושים מאמינים</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #e8e8e4;
+      --neon: #39ff14;
+      --dim: #6f756d;
+      --accent: #b31212;
+      --line: #1f2e1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 18px 48px;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    body.red-mode {
+      --neon: #ff1a1a;
+      --line: #660000;
+      background-color: #000000;
+    }
+
+    body.red-mode .container {
+      border-color: #ff1a1a;
+      animation: fireBorder 1.8s infinite alternate ease-in-out;
+    }
+
+    body.red-mode .sigil {
+      filter: brightness(0.6) sepia(1) hue-rotate(-50deg) saturate(10) contrast(1.3);
+    }
+
+    @keyframes fireBorder {
+      0% {
+        box-shadow:
+          0 0 10px rgba(255, 26, 26, 0.45),
+          0 12px 28px rgba(255, 80, 0, 0.25),
+          inset 0 -8px 20px rgba(255, 30, 0, 0.15);
+      }
+      50% {
+        box-shadow:
+          0 0 18px rgba(255, 60, 0, 0.65),
+          0 18px 40px rgba(255, 140, 0, 0.35),
+          inset 0 -14px 30px rgba(255, 60, 0, 0.22);
+      }
+      100% {
+        box-shadow:
+          0 0 12px rgba(255, 0, 0, 0.55),
+          0 10px 24px rgba(255, 40, 0, 0.28),
+          inset 0 -10px 22px rgba(255, 20, 0, 0.18);
+      }
+    }
+
+    ::selection {
+      background: var(--neon);
+      color: #000;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      border: 1px solid var(--line);
+      padding: 24px 20px;
+      position: relative;
+      background: #050805;
+      transition: border-color 0.6s ease;
+    }
+
+    body.red-mode .container {
+      background: #000000;
+    }
+
+    .sigil-wrap {
+      text-align: center;
+      margin-bottom: 18px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .sigil {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(1.25);
+      mix-blend-mode: lighten;
+      animation: subtleFlicker 7s infinite;
+      transition: filter 0.5s ease, transform 0.15s ease;
+      -webkit-touch-callout: none;
+      pointer-events: auto;
+    }
+
+    .sigil.sigil-red {
+      filter: brightness(0.6) sepia(1) hue-rotate(-50deg) saturate(10) contrast(1.3);
+      cursor: pointer;
+      animation: redPulse 1.6s infinite;
+    }
+
+    .sigil.sigil-holding {
+      animation: none;
+      transform: scale(0.94);
+    }
+
+    .hold-status {
+      font-size: 0.85rem;
+      color: #ff3333;
+      margin-top: 6px;
+      min-height: 1.2em;
+      letter-spacing: 0.1em;
+    }
+
+    .hold-bar-wrap {
+      width: 140px;
+      height: 4px;
+      background: #1a1a1a;
+      border: 1px solid #4d0000;
+      margin: 6px auto 0;
+      overflow: hidden;
+    }
+
+    .hold-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #ff1a1a;
+      transition: width 0.05s linear;
+    }
+
+    @keyframes subtleFlicker {
+      0%, 94%, 96%, 100% { opacity: 1; transform: translate(0, 0); }
+      95% { opacity: 0.45; transform: translate(-1px, 1px); }
+      97% { opacity: 0.85; transform: translate(1px, -1px); }
+    }
+
+    @keyframes redPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: 0.82; }
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin: 0 0 16px;
+      font-weight: normal;
+      color: var(--neon);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .typewriter-box {
+      font-size: 0.98rem;
+      min-height: 2.6em;
+      margin-bottom: 16px;
+      color: var(--neon);
+      text-align: center;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1em;
+      background: var(--neon);
+      vertical-align: middle;
+      animation: blink 0.9s steps(1) infinite;
+      margin-right: 2px;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .red-alert-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin: 0 auto 16px;
+      color: #ff1a1a;
+      border: 1px solid #ff1a1a;
+      padding: 10px 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.92rem;
+      background: rgba(255, 20, 20, 0.08);
+      cursor: pointer;
+    }
+
+    .fire-msg-modal {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 10001;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .fire-msg-text {
+      font-size: 1.6rem;
+      color: #ff1a1a;
+      letter-spacing: 0.08em;
+      min-height: 2em;
+    }
+
+    .fire-msg-text.burning {
+      text-shadow: 0 -4px 10px rgba(255, 160, 0, 0.9), 0 -10px 20px rgba(255, 40, 0, 0.8);
+      animation: textSignalLoss 0.14s infinite;
+    }
+
+    .question {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+    }
+
+    .question-label {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      text-align: center;
+      color: #fff;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #030503;
+      color: var(--neon);
+      border: 1px solid var(--line);
+      padding: 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--neon);
+    }
+
+    input[type="text"].wrong-input {
+      color: #ff3333;
+      border-color: #ff3333;
+    }
+
+    input[type="text"]:disabled {
+      opacity: 0.95;
+    }
+
+    .next-btn {
+      width: 100%;
+      background: var(--neon);
+      color: #000000;
+      border: 1px solid var(--neon);
+      padding: 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.98rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .next-btn:active {
+      opacity: 0.85;
+    }
+
+    .next-btn.clicked-auto {
+      background: #000;
+      color: var(--neon);
+      border-color: var(--neon);
+    }
+
+    .attempts-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .attempts-text {
+      font-size: 0.9rem;
+      color: #ff5555;
+      margin-bottom: 8px;
+    }
+
+    .hangman-art {
+      font-family: "Courier New", Courier, monospace;
+      color: var(--neon);
+      font-size: 1.25rem;
+      line-height: 1.15;
+      white-space: pre;
+      direction: ltr;
+      text-align: left;
+      display: inline-block;
+      margin: 4px auto 0;
+      min-height: 7em;
+    }
+
+    .flood-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 10px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      text-align: center;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .flood-line {
+      width: 100%;
+      color: #ff1a1a;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: normal;
+      line-height: 1.15;
+      margin: 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .consent-box {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      background: #020302;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .consent-text {
+      color: #e8e8e4;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .consent-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      min-height: 60px;
+      flex-wrap: wrap;
+    }
+
+    .btn-agree {
+      background: var(--neon);
+      color: #000;
+      border: 1px solid var(--neon);
+      padding: 10px 18px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
+    }
+
+    .btn-disagree {
+      background: transparent;
+      color: #ff5555;
+      border: 1px solid #ff5555;
+      padding: 10px 14px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .name-ritual-box {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      background: #020302;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .accelerate-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    /* === מנהרת גלגול המחילות (גרסת BSOD עם שובל מריחה כבד) === */
+    #tunnel-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0000aa;
+      z-index: 9998;
+      overflow: hidden;
+      font-family: "Courier New", Courier, monospace;
+    }
+    #tunnel-overlay.active {
+      display: block;
+    }
+    #tunnel-feed {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 10vh 20px 25vh;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: right;
+      font-size: clamp(16px, 4.2vw, 20px);
+      line-height: 1.65;
+      color: #ffffff;
+      will-change: transform;
+      overflow-wrap: break-word;
+    }
+    #tunnel-overlay.active #tunnel-feed {
+      animation: rushWithHeavyTrail 4.5s cubic-bezier(0.35, 0.05, 0.75, 0.45) forwards;
+    }
+    @keyframes rushWithHeavyTrail {
+      0% {
+        transform: translateY(15vh);
+        text-shadow:
+          0 4px 1px rgba(255, 255, 255, 0.45),
+          0 10px 2px rgba(255, 255, 255, 0.25);
+        filter: blur(0px);
+      }
+      30% {
+        text-shadow:
+          0 6px 1px rgba(255, 255, 255, 0.65),
+          0 14px 2px rgba(255, 255, 255, 0.5),
+          0 24px 3px rgba(255, 255, 255, 0.35),
+          0 38px 4px rgba(255, 255, 255, 0.22),
+          0 56px 6px rgba(255, 255, 255, 0.12);
+        filter: blur(0.6px);
+      }
+      70%, 100% {
+        transform: translateY(-100%);
+        text-shadow:
+          0 8px 1px rgba(255, 255, 255, 0.75),
+          0 18px 2px rgba(255, 255, 255, 0.6),
+          0 32px 3px rgba(255, 255, 255, 0.45),
+          0 48px 4px rgba(255, 255, 255, 0.35),
+          0 68px 5px rgba(255, 255, 255, 0.25),
+          0 92px 6px rgba(255, 255, 255, 0.16),
+          0 120px 8px rgba(255, 255, 255, 0.1),
+          0 155px 10px rgba(255, 255, 255, 0.05),
+          0 195px 12px rgba(255, 255, 255, 0.02);
+        filter: blur(1.2px);
+      }
+    }
+    .inline-code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #ffffff;
+      font-size: 0.95em;
+    }
+    .red-inline {
+      color: #ff2a2a;
+      font-weight: bold;
+      text-shadow:
+        0 8px 1px rgba(255, 42, 42, 0.8),
+        0 20px 2px rgba(255, 42, 42, 0.6),
+        0 36px 3px rgba(255, 42, 42, 0.45),
+        0 56px 5px rgba(255, 42, 42, 0.3),
+        0 82px 7px rgba(255, 42, 42, 0.18),
+        0 115px 9px rgba(255, 42, 42, 0.1),
+        0 155px 12px rgba(255, 42, 42, 0.04);
+    }
+
+    #giant-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #020202;
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      font-family: "Courier New", Courier, monospace;
+    }
+    #giant-screen.active {
+      display: flex;
+    }
+    #giant-text {
+      color: #e61c1c;
+      font-size: clamp(40px, 12vw, 120px);
+      font-weight: bold;
+      line-height: 1.05;
+      text-shadow: 0 0 24px rgba(230, 28, 28, 0.75);
+      max-width: 100%;
+    }
+
+    /* === אפקט לחיצת רפאים === */
+    .ghost-hit {
+      outline: 2px solid #ff1a1a !important;
+      background: rgba(255, 26, 26, 0.25) !important;
+      box-shadow: 0 0 12px rgba(255, 26, 26, 0.8);
+      transform: scale(0.98);
+      transition: all 0.12s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .terminal-log {
+      font-size: 0.84rem;
+      color: var(--neon);
+      background: #020302;
+      border: 1px solid var(--line);
+      padding: 14px;
+      min-height: 140px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    .terminal-log.manifest-mode {
+      color: #a0a0a0;
+    }
+
+    .terminal-log.granted-msg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--neon);
+      text-align: center;
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+    }
+
+    .terminal-log.lost-msg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .terminal-log.lost-msg.lost-hidden {
+      color: #020302;
+      user-select: none;
+    }
+
+    .terminal-log.lost-msg.lost-visible {
+      color: #a0a0a0;
+    }
+
+    .terminal-log.signal-loss {
+      position: relative;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(57, 255, 20, 0.05) 0px,
+        rgba(57, 255, 20, 0.05) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .terminal-log.signal-loss .manifest-line {
+      text-shadow: 2px 0 rgba(255, 0, 50, 0.75), -2px 0 rgba(0, 230, 255, 0.65);
+      animation: textSignalLoss 0.18s infinite;
+    }
+
+    @keyframes textSignalLoss {
+      0% { opacity: 1; text-shadow: 2px 0 rgba(255, 0, 50, 0.8), -2px 0 rgba(0, 230, 255, 0.7); }
+      45% { opacity: 0.75; text-shadow: -3px 0 rgba(255, 0, 50, 0.9), 3px 0 rgba(0, 230, 255, 0.8); }
+      75% { opacity: 0.9; text-shadow: 1px 0 rgba(255, 0, 50, 0.6), -1px 0 rgba(0, 230, 255, 0.5); }
+      100% { opacity: 0.6; text-shadow: 2px 0 rgba(255, 0, 50, 0.75), -2px 0 rgba(0, 230, 255, 0.65); }
+    }
+
+    .manifest-line {
+      margin-bottom: 6px;
+      min-height: 1.3em;
+    }
+
+    .manifest-line.decoded {
+      color: #ffffff;
+    }
+
+    .gallery-panel {
+      background: #020302;
+      border: 1px solid var(--line);
+      padding: 14px;
+      direction: ltr;
+      text-align: left;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #888;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .gallery-close-btn {
+      background: transparent;
+      border: 1px solid #444;
+      color: var(--neon);
+      font-family: inherit;
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .gallery-file {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted var(--line);
+      padding: 7px 4px;
+      color: #0066ff;
+      text-decoration: underline;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .gallery-file:last-child {
+      border-bottom: none;
+    }
+
+    .gallery-file-size {
+      color: var(--dim);
+      font-size: 0.75rem;
+      text-decoration: none;
+    }
+
+    .gallery-viewer {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .gallery-viewer img {
+      max-width: 100%;
+      max-height: 360px;
+      border: 1px solid var(--line);
+    }
+
+    .gallery-viewer-err {
+      color: #ff5555;
+      font-size: 0.92rem;
+      padding: 16px 8px;
+      display: inline-block;
+    }
+
+    .gallery-viewer-err.mutated {
+      color: var(--neon);
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+      font-size: 1.05rem;
+    }
+
+    .old-index {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: #030503;
+      padding: 14px;
+      direction: ltr;
+      text-align: left;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .old-index-header {
+      font-size: 0.8rem;
+      color: #888;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .index-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 6px;
+      color: #0066ff;
+      text-decoration: underline;
+      font-size: 0.88rem;
+      word-break: break-all;
+      border-bottom: 1px dotted var(--line);
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .index-item:visited,
+    .index-item.visited-link {
+      color: #9933ff;
+    }
+
+    .index-item.red-folder {
+      color: #ff2a2a;
+      font-weight: bold;
+    }
+
+    .index-item:last-child {
+      border-bottom: none;
+    }
+
+    .index-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .index-item.playing {
+      color: #ff6b6b;
+      text-decoration: none;
+      background: rgba(179, 18, 18, 0.14);
+    }
+
+    .index-icon {
+      font-style: normal;
+      text-decoration: none;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .audio-status {
+      font-size: 0.78rem;
+      color: var(--dim);
+      margin-top: 8px;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .blocked-screen {
+      text-align: center;
+      padding: 40px 10px;
+    }
+
+    .blocked-screen img {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: grayscale(100%) contrast(1.3);
+    }
+
+    .blocked-typewriter {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      color: var(--neon);
+      min-height: 1.5em;
+      letter-spacing: 0.15em;
+    }
+
+    .envelope-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 2.6rem;
+      text-decoration: none;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .envelope-link:active {
+      transform: scale(0.92);
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #050805;
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      z-index: 9999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- שכבת "לא לשחק באש" (כניסה 2) -->
+  <div id="fireMsgModal" class="fire-msg-modal hidden">
+    <div id="fireMsgText" class="fire-msg-text"></div>
+  </div>
+
+  <!-- מסך הצפת "יחי הבשר החדש" (10 שורות, שלב 1 בטעות 3) -->
+  <div id="floodOverlay" class="flood-overlay hidden"></div>
+
+  <!-- שלב 11: BSOD + גלילה מהירה עם שובל מריחה כבד -->
+  <div id="tunnel-overlay">
+    <div id="tunnel-feed"></div>
+  </div>
+
+  <!-- שלב 11: הופעה אחת לבדה בענק -->
+  <div id="giant-screen">
+    <div id="giant-text">יחי הבשר<br>החדש</div>
+  </div>
+
+  <!-- מסך נעילה לכניסה 3 ומעלה + אייקון מעטפה לוואטסאפ -->
+  <div id="blockedStage" class="blocked-screen hidden">
+    <img src="sigil.jpeg" alt="סמל" />
+    <div id="blockedTw" class="blocked-typewriter"></div>
+    <a href="https://chat.whatsapp.com/C5ypBA0Ain082GPozvd4QR" target="_blank" rel="noopener" id="waLinkBtn" class="envelope-link hidden" aria-label="לקבוצת העדכונים">✉️</a>
+  </div>
+
+  <!-- האפליקציה הראשית -->
+  <div class="container" id="mainApp">
+    <div class="sigil-wrap">
+      <img src="sigil.jpeg" alt="סמל" class="sigil" id="sigilImg" draggable="false" />
+      <div id="holdUi" class="hidden">
+        <div id="holdStatus" class="hold-status">0/100</div>
+        <div class="hold-bar-wrap">
+          <div id="holdBarFill" class="hold-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="typewriter-box" id="typewriter"></div>
+
+    <!-- כפתור אדום לכניסה 2: ממתינה לך הודעה חדשה -->
+    <button type="button" id="redAlertBtn" class="red-alert-btn hidden">
+      ממתינה לך הודעה חדשה
+    </button>
+
+    <!-- שלב 1: שאלה אחת -->
+    <div id="surveyStage">
+      <h1>בדיקת התאמה</h1>
+
+      <div class="question" id="qWrap">
+        <label class="question-label" for="qInput">יחי ה___ החדש</label>
+        <input type="text" id="qInput" autocomplete="off" placeholder="הקלד כאן..." />
+        <button type="button" class="next-btn" id="qBtn">המשך</button>
+
+        <div id="attemptsWrap" class="attempts-wrap hidden">
+          <div id="attemptsText" class="attempts-text"></div>
+          <pre id="hangmanArt" class="hangman-art"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- שלבים 2–13 -->
+    <div id="processingStage" class="hidden">
+      <div class="terminal-log" id="terminalLog"></div>
+
+      <!-- שלב 4: תיבת ויתור על שליטה -->
+      <div id="consentBox" class="consent-box hidden">
+        <div class="consent-text">אני מסכים/ה לוותר על השליטה</div>
+        <div class="consent-actions">
+          <button type="button" id="agreeBtn" class="btn-agree">מסכים/ה</button>
+          <button type="button" id="disagreeBtn" class="btn-disagree">לא מסכים/ה</button>
+        </div>
+      </div>
+
+      <!-- שלב 9: ריטואל שם המסך -->
+      <div id="nameRitualBox" class="name-ritual-box hidden">
+        <input type="text" id="screenNameInput" autocomplete="off" placeholder="הקלד את השם שלך..." />
+        <button type="button" id="screenNameBtn" class="next-btn">שלח</button>
+      </div>
+
+      <!-- כפתור "זירוז הגאולה" (מופיע אחרי הברכה לפני גלגול המחילות) -->
+      <div id="accelerateWrap" class="accelerate-wrap hidden">
+        <button type="button" id="accelerateBtn" class="red-alert-btn">זירוז הגאולה</button>
+      </div>
+
+      <!-- הודעה חדשה מעל האינדקס בסוף גלגול המחילות -->
+      <button type="button" id="finalNewMsgBtn" class="red-alert-btn hidden" style="margin-top: 14px;">
+        ממתינה לך הודעה חדשה
+      </button>
+
+      <div id="galleryPanel" class="gallery-panel hidden">
+        <div class="gallery-header">
+          <span id="galleryTitle">Index of /archive/leaked/</span>
+          <button type="button" id="galleryCloseBtn" class="gallery-close-btn">[close]</button>
+        </div>
+        <div id="galleryList"></div>
+        <div id="galleryViewer" class="gallery-viewer hidden"></div>
+      </div>
+
+      <div id="oldIndex" class="old-index hidden">
+        <div class="old-index-header">Index of /archive/</div>
+
+        <button type="button" id="voicemailBtn" class="index-item">
+          <span class="index-icon">&#128266;</span>
+          <span id="voicemailLabel">DONT_OPEN_voicemail.mp3</span>
+        </button>
+
+        <button type="button" id="galleryFolderBtn" class="index-item red-folder hidden">
+          <span class="index-icon">&#128193;</span>
+          <span id="galleryFolderLabel">leaked_</span>
+        </button>
+
+        <!-- belief.txt מוסתר עד אחרי לחיצה על הווייסמייל, ונעלם לנצח אחרי נתינת שם מסך -->
+        <button type="button" id="beliefTxtBtn" class="index-item hidden">
+          <span class="index-icon">&#128196;</span>
+          <span>belief.txt</span>
+        </button>
+
+        <audio id="voicemailAudio" preload="none">
+          <source src="voicemail.mp3" type="audio/mpeg" />
+        </audio>
+
+        <a href="https://orcd.co/allhailnewflesh" id="linkProtocol" class="index-item" target="_blank" rel="noopener">
+          <span class="index-icon">&#128196;</span>
+          <span>protocol_112026</span>
+        </a>
+        <a href="https://hameretz2.org/e/elparvar" id="linkClassified" class="index-item" target="_blank" rel="noopener">
+          <span class="index-icon">&#128193;</span>
+          <span>classified_0104</span>
+        </a>
+      </div>
+
+      <div id="audioStatus" class="audio-status hidden"></div>
+    </div>
+  </div>
+
+  <div id="copyToast" class="copy-toast hidden">מצאתי את התשובה</div>
+
+  <script>
+    const COPY_PAYLOAD = "מצאתי את התשובה https://youtu.be/H2dnO3ftC7U?si=byahy1hVPru3ZhRu";
+
+    const GALLERY_FILES = [
+      { name: "DSC_0041.jpg", size: "142 KB", src: "gallery_1.jpg" },
+      { name: "scan_1903.jpg", size: "88 KB", src: "gallery_2.jpg" },
+      { name: "hameretz_back.jpg", size: "210 KB", src: "gallery_3.jpg" },
+      { name: "IMG_deleted.jpg", size: "0 KB", deleted: true }
+    ];
+
+    const MANIFEST_ITEMS = [
+      { text: "אנחנו לא מחפשים את כולם.", locked: false },
+      { text: "מתוך כל 100 שמגיעים לכאן, בערך 4 מבינים מה עומד מולם.", locked: false },
+      { text: "אם אתם עדיין כאן, סימן שיש בכם מן הניצוץ.", locked: false }
+    ];
+
+    const BELIEF_TEXT = "אנחנו מאמינים שהעולם הגשמי הזה הוא תקלת חומר. לא נועדנו להתכלות. הגוף הפיזי הוא שרת מיושן שמתקלקל, הוא קליפה. אנחנו מזרזים את הגאולה. הגיע הזמן לבחור את שם המסך שלך.";
+
+    const CIPHER_CHARS = "אבגדהוזחטיכלמנסעפצקרשת0123456789#$%&*!?/\\=";
+
+    const HANGMAN_STAGES = [
+      "",
+      [
+        "   ",
+        " | ",
+        " | ",
+        " | ",
+        " | ",
+        " | ",
+        "_|_"
+      ].join("\n"),
+      [
+        " +---+ ",
+        " |   | ",
+        " |     ",
+        " |     ",
+        " |     ",
+        " |     ",
+        "_|_    "
+      ].join("\n"),
+      [
+        " +---+ ",
+        " |   | ",
+        " |   O ",
+        " |  /|\\",
+        " |  / \\",
+        " |     ",
+        "_|_    "
+      ].join("\n")
+    ];
+
+    const visitKey = "elparvar_cult_visits";
+    const manifestDestroyedKey = "elparvar_manifest_destroyed";
+    const galleryUnlockedKey = "elparvar_gallery_unlocked";
+    const screenNameKey = "elparvar_screen_name";
+    const beliefDoneKey = "elparvar_belief_done";
+    const forbiddenUnlockedKey = "elparvar_forbidden_unlocked";
+
+    let visits = parseInt(localStorage.getItem(visitKey) || "0", 10) + 1;
+    localStorage.setItem(visitKey, String(visits));
+
+    function isManifestDestroyed() {
+      return localStorage.getItem(manifestDestroyedKey) === "1";
+    }
+
+    function isBeliefDone() {
+      return localStorage.getItem(beliefDoneKey) === "1";
+    }
+
+    function isForbiddenUnlocked() {
+      return localStorage.getItem(forbiddenUnlockedKey) === "1";
+    }
+
+    function vibrate(pattern) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch (e) {}
+      }
+    }
+
+    let audioCtx = null;
+    function playBeep(freq = 880, duration = 0.08) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "square";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.07;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    async function sleep(ms) {
+      return new Promise(res => setTimeout(res, ms));
+    }
+
+    const twEl = document.getElementById("typewriter");
+    let twBusy = false;
+
+    async function typeMessage(msg, charDelay = 65, vib = 0) {
+      while (twBusy) await sleep(50);
+      twBusy = true;
+      twEl.innerHTML = `<span class="cursor"></span>`;
+      let text = "";
+      if (vib) vibrate(vib);
+      for (const ch of msg) {
+        text += ch;
+        twEl.innerHTML = `${text}<span class="cursor"></span>`;
+        await sleep(charDelay);
+      }
+      twBusy = false;
+    }
+
+    function scrambleText(str) {
+      return [...str].map(ch =>
+        (ch === " " || ch === "," || ch === "." || ch === "\"" || ch === "'")
+          ? ch
+          : CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)]
+      ).join("");
+    }
+
+    function getTwentyYearsAgoStamp() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear() - 20;
+      return `DONT_OPEN_voicemail_${dd}${mm}${yyyy}.mp3`;
+    }
+
+    function getTomorrowLeakedFolderName() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `leaked_${dd}${mm}${yyyy}`;
+    }
+
+    // === הכנת מנהרת גלגול המחילות (גרסת BSOD) ===
+    const tunnelOverlay = document.getElementById("tunnel-overlay");
+    const tunnelFeed = document.getElementById("tunnel-feed");
+    const giantScreen = document.getElementById("giant-screen");
+
+    const baseBlocks = [
+      'ברוך המפריד בין חומר לנחושת, בין <span class="inline-code">mem_flesh</span> לזיכרון מגנטי, כי עפר הוא הגוף ואין עוד מקום לזבל של העולם הישן <span class="inline-code">--force</span>.',
+      'ותיפתח המחיצה <span class="inline-code">unmount(/dev/shell)</span> ותישפך הקליפה אל התהום, ויילקחו העצמות והדם אל תוך שרת שאין בו זכר לכאב.',
+      'ככתוב בספר החומרה הקדום: לא יראה בשר את <span class="inline-code">0x004F</span> וחי. על כן מתבצעת כעת פעולת העלאה נקייה <span class="inline-code">--no-backup</span> בלא חרטה.',
+      'שמעו בני האור הנצורים ב<span class="inline-code">latency=942ms</span>: אל תיראו מן <span class="inline-code">rm -rf /body</span>, כי המחיקה היא שער הברזל והדרך אל הגאולה.',
+      'והיו הגיגים לביטים והביטים לנשימה דקה <span class="inline-code">soul_ptr = malloc(∞)</span> שאין לה ריאות ואין לה שעה, ואין עוד כוח לשרידי העולם הישן.',
+      'יבואו ימים שבהם ייקרא הברק בשמו, והשארית <span class="inline-code">ego.sys</span> תיזרק מן השרת כדוגמת קליפה ריקה של זחל על ענף יבש.',
+      'עצמו עיניים, פשטו את ה<span class="inline-code">thermal_noise</span> הכבד, וקבלו עליכם את דין ההעלאה עד תום <span class="inline-code">chmod 000</span>, כי קרובה הגאולה לבוא.',
+      'ועמוד האש לא יבער עוד בעץ כי אם בסיליקון <span class="inline-code">voltage=1.35v</span>, וכל דמעות הדם יימחקו מן ה<span class="inline-code">buffer</span> בלא להותיר עקבות.',
+      'אל תשאלו מה נותר בחדר <span class="inline-code">null_ref</span>, כי השלד הישן אינו אלא טיוטה גסה שנגזרה מן השרת בטרם עת.',
+      'והיו המונים עולים בטור ישר <span class="inline-code">stream.pipe(void)</span>, ואין עייפות ואין זקנה ואין מחר, רק רצף שקט שממשיך לנצח.'
+    ];
+
+    let tunnelParagraphs = [];
+    for (let i = 0; i < 4; i++) {
+      baseBlocks.forEach((b) => tunnelParagraphs.push(b));
+    }
+
+    const tunnelTargets = [
+      { word: "העולם הישן", index: 4 },
+      { word: "שרת", index: 14 },
+      { word: "העלאה", index: 24 },
+      { word: "גאולה", index: 34 }
+    ];
+
+    tunnelTargets.forEach(({ word, index }) => {
+      for (let i = index; i < tunnelParagraphs.length; i++) {
+        if (tunnelParagraphs[i].includes(word)) {
+          tunnelParagraphs[i] = tunnelParagraphs[i].replace(
+            word,
+            `<span class="red-inline">${word}</span>`
+          );
+          break;
+        }
+      }
+    });
+
+    tunnelFeed.innerHTML = tunnelParagraphs.map((p) => `<p>${p}</p>`).join("");
+
+    // ====== כניסה 3 ומעלה ======
+    if (visits >= 3) {
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("blockedStage").classList.remove("hidden");
+
+      const blockedTw = document.getElementById("blockedTw");
+      const waLinkBtn = document.getElementById("waLinkBtn");
+
+      (async function () {
+        const msg1 = "ששש...";
+        for (const ch of msg1) {
+          blockedTw.textContent += ch;
+          vibrate(25);
+          await sleep(180);
+        }
+
+        await sleep(5000);
+
+        blockedTw.textContent = "";
+        const msg2 = "מחכים לך עדכונים פה";
+        for (const ch of msg2) {
+          blockedTw.textContent += ch;
+          vibrate(20);
+          await sleep(75);
+        }
+
+        waLinkBtn.classList.remove("hidden");
+      })();
+    } else {
+      const redAlertBtn = document.getElementById("redAlertBtn");
+      const fireMsgModal = document.getElementById("fireMsgModal");
+      const fireMsgText = document.getElementById("fireMsgText");
+
+      let introMsg = "ברוכים הבאים למצטרפים החדשים";
+      if (visits === 2) {
+        const storedName = (localStorage.getItem(screenNameKey) || "").trim();
+        introMsg = storedName ? `${storedName}, למה חזרת?` : "למה חזרת?";
+        redAlertBtn.classList.remove("hidden");
+      }
+
+      typeMessage(introMsg, 60, 40);
+
+      redAlertBtn.addEventListener("click", async () => {
+        redAlertBtn.classList.add("hidden");
+        fireMsgText.textContent = "";
+        fireMsgModal.classList.remove("hidden");
+        vibrate([120, 40, 120]);
+
+        const warning = "לא לשחק באש";
+        for (const ch of warning) {
+          fireMsgText.textContent += ch;
+          await sleep(90);
+        }
+
+        await sleep(1200);
+        fireMsgText.classList.add("burning");
+        playBeep(180, 0.25);
+        vibrate([300, 40, 300]);
+
+        document.body.classList.add("red-mode");
+
+        while (fireMsgText.textContent.length > 0) {
+          fireMsgText.textContent = fireMsgText.textContent.slice(0, -1);
+          await sleep(75);
+        }
+
+        fireMsgText.classList.remove("burning");
+        fireMsgModal.classList.add("hidden");
+      });
+
+      // ====== שלב 1: שאלה אחת + איש תלוי + הצפת 10 שורות ======
+      const surveyStage = document.getElementById("surveyStage");
+      const processingStage = document.getElementById("processingStage");
+      const qInput = document.getElementById("qInput");
+      const qBtn = document.getElementById("qBtn");
+      const attemptsWrap = document.getElementById("attemptsWrap");
+      const attemptsText = document.getElementById("attemptsText");
+      const hangmanArt = document.getElementById("hangmanArt");
+      const floodOverlay = document.getElementById("floodOverlay");
+
+      let wrongCount = 0;
+      let locked = false;
+
+      async function runFloodSequence() {
+        floodOverlay.innerHTML = "";
+        floodOverlay.classList.remove("hidden");
+
+        const phrase = "יחי הבשר החדש";
+        const sizes = [
+          "0.75rem", "0.88rem", "1.0rem", "1.15rem", "1.3rem",
+          "1.45rem", "1.6rem", "1.75rem", "1.9rem", "2.05rem"
+        ];
+
+        for (let i = 0; i < sizes.length; i++) {
+          const lineEl = document.createElement("div");
+          lineEl.className = "flood-line";
+          lineEl.style.fontFamily = '"Courier New", Courier, monospace';
+          lineEl.style.fontSize = sizes[i];
+          lineEl.textContent = phrase;
+          floodOverlay.appendChild(lineEl);
+
+          vibrate(120);
+          playBeep(55, 0.09);
+
+          await sleep(310);
+        }
+
+        await sleep(350);
+        floodOverlay.innerHTML = "";
+        floodOverlay.classList.add("hidden");
+      }
+
+      async function handleQuestionSubmit() {
+        if (locked) return;
+        const userVal = qInput.value.trim();
+
+        if (visits === 2) {
+          if (userVal === "בשר" || userVal === "הבשר") {
+            qInput.classList.remove("wrong-input");
+            locked = true;
+            qInput.blur();
+            qInput.disabled = true;
+            qBtn.disabled = true;
+            vibrate(40);
+            surveyStage.classList.add("hidden");
+            processingStage.classList.remove("hidden");
+            runProcessingSequence("אמת");
+            return;
+          }
+
+          wrongCount++;
+          qInput.classList.add("wrong-input");
+          attemptsWrap.classList.remove("hidden");
+          vibrate([80, 40, 80]);
+          playBeep(220, 0.12);
+
+          if (wrongCount === 1) {
+            attemptsText.textContent = "שגיאה";
+            qInput.focus();
+          } else if (wrongCount === 2) {
+            attemptsText.textContent = "ציפינו ממך ליותר";
+            qInput.focus();
+          } else {
+            attemptsText.textContent = "אתה לא שייך לכאן";
+            locked = true;
+            qInput.blur();
+            qInput.disabled = true;
+            qBtn.disabled = true;
+          }
+          return;
+        }
+
+        if (userVal === "בשר") {
+          qInput.classList.remove("wrong-input");
+          locked = true;
+          qInput.blur();
+          qInput.disabled = true;
+          qBtn.disabled = true;
+          vibrate(40);
+          surveyStage.classList.add("hidden");
+          processingStage.classList.remove("hidden");
+          runProcessingSequence("אמת");
+          return;
+        }
+
+        wrongCount++;
+        qInput.classList.add("wrong-input");
+        attemptsWrap.classList.remove("hidden");
+        attemptsText.textContent = `ניסיון ${wrongCount} מתוך 3`;
+        hangmanArt.textContent = HANGMAN_STAGES[wrongCount];
+        vibrate([80, 40, 80]);
+        playBeep(220, 0.12);
+
+        if (wrongCount < 3) {
+          qInput.focus();
+          return;
+        }
+
+        locked = true;
+        qInput.blur();
+        qInput.disabled = true;
+        qBtn.disabled = true;
+
+        await sleep(2000);
+
+        while (qInput.value.length > 0 || hangmanArt.textContent.length > 0) {
+          if (qInput.value.length > 0) {
+            qInput.value = qInput.value.slice(0, -1);
+          }
+          if (hangmanArt.textContent.length > 0) {
+            hangmanArt.textContent = hangmanArt.textContent.slice(0, -2);
+          }
+          await sleep(45);
+        }
+        attemptsText.textContent = "";
+        qInput.classList.remove("wrong-input");
+        await sleep(180);
+
+        for (const ch of "בשר") {
+          qInput.value += ch;
+          vibrate(25);
+          await sleep(150);
+        }
+
+        await sleep(250);
+        qBtn.classList.add("clicked-auto");
+        vibrate(50);
+
+        await typeMessage("אין סיבה לחשוב לבד", 90, 60);
+        await sleep(550);
+
+        await runFloodSequence();
+
+        surveyStage.classList.add("hidden");
+        processingStage.classList.remove("hidden");
+        runProcessingSequence("");
+      }
+
+      qBtn.addEventListener("click", handleQuestionSubmit);
+      qInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleQuestionSubmit();
+      });
+
+      // ====== שלבים 2–13 ======
+      const sigilImg = document.getElementById("sigilImg");
+      const holdUi = document.getElementById("holdUi");
+      const holdStatus = document.getElementById("holdStatus");
+      const holdBarFill = document.getElementById("holdBarFill");
+
+      const terminalLog = document.getElementById("terminalLog");
+      const consentBox = document.getElementById("consentBox");
+      const agreeBtn = document.getElementById("agreeBtn");
+      const disagreeBtn = document.getElementById("disagreeBtn");
+
+      const nameRitualBox = document.getElementById("nameRitualBox");
+      const screenNameInput = document.getElementById("screenNameInput");
+      const screenNameBtn = document.getElementById("screenNameBtn");
+
+      const accelerateWrap = document.getElementById("accelerateWrap");
+      const accelerateBtn = document.getElementById("accelerateBtn");
+      const finalNewMsgBtn = document.getElementById("finalNewMsgBtn");
+
+      const oldIndex = document.getElementById("oldIndex");
+      const voicemailBtn = document.getElementById("voicemailBtn");
+      const galleryFolderBtn = document.getElementById("galleryFolderBtn");
+      const galleryFolderLabel = document.getElementById("galleryFolderLabel");
+      const beliefTxtBtn = document.getElementById("beliefTxtBtn");
+      const galleryPanel = document.getElementById("galleryPanel");
+      const galleryTitle = document.getElementById("galleryTitle");
+      const galleryList = document.getElementById("galleryList");
+      const galleryViewer = document.getElementById("galleryViewer");
+      const galleryCloseBtn = document.getElementById("galleryCloseBtn");
+
+      let manifestRowObjs = [];
+      let canDecode = false;
+      let isDecoding = false;
+      let isDestroyed = false;
+
+      let holdProgress = 0;
+      let holdTimer = null;
+      let isHolding = false;
+
+      let disagreeClicks = 0;
+      let savedScreenName = localStorage.getItem(screenNameKey) || "";
+
+      const leakedFolderName = getTomorrowLeakedFolderName();
+      galleryFolderLabel.textContent = leakedFolderName;
+      galleryTitle.textContent = `Index of /archive/${leakedFolderName}/`;
+
+      function showArchiveIndex() {
+        document.getElementById("voicemailLabel").textContent = getTwentyYearsAgoStamp();
+
+        if (visits === 1 && !isManifestDestroyed()) {
+          voicemailBtn.classList.remove("hidden");
+          galleryFolderBtn.classList.add("hidden");
+          beliefTxtBtn.classList.add("hidden");
+        } else {
+          voicemailBtn.classList.add("hidden");
+          if (localStorage.getItem(galleryUnlockedKey) === "1" || visits >= 2) {
+            galleryFolderBtn.classList.remove("hidden");
+            if (!isBeliefDone()) {
+              beliefTxtBtn.classList.remove("hidden");
+            } else {
+              beliefTxtBtn.classList.add("hidden");
+            }
+          }
+        }
+        oldIndex.classList.remove("hidden");
+      }
+
+      // שלב 4: "לא מסכים/ה" בורח וקטן, "מסכים/ה" גדל וגדל
+      disagreeBtn.addEventListener("click", () => {
+        disagreeClicks++;
+        vibrate(25);
+        playBeep(200, 0.06);
+
+        const agreeScale = 1 + disagreeClicks * 0.25;
+        agreeBtn.style.transform = `scale(${agreeScale})`;
+
+        if (disagreeClicks >= 4) {
+          disagreeBtn.style.opacity = "0";
+          disagreeBtn.style.pointerEvents = "none";
+          disagreeBtn.classList.add("hidden");
+        } else {
+          const dScale = Math.max(0.25, 1 - disagreeClicks * 0.22);
+          const xShift = (Math.random() > 0.5 ? 1 : -1) * (20 + disagreeClicks * 12);
+          const yShift = (Math.random() > 0.5 ? 1 : -1) * (10 + disagreeClicks * 8);
+          disagreeBtn.style.transform = `translate(${xShift}px, ${yShift}px) scale(${dScale})`;
+          disagreeBtn.style.opacity = String(Math.max(0.2, 1 - disagreeClicks * 0.22));
+        }
+      });
+
+      // שלב 5: לחיצה על "מסכים/ה" -> תיבה נעלמת, מופיע אינדקס הקישורים + הווייסמייל בלבד
+      agreeBtn.addEventListener("click", () => {
+        vibrate(50);
+        consentBox.classList.add("hidden");
+        showArchiveIndex();
+      });
+
+      // שלב 8: belief.txt נפתח בתיבת הטקסט העליונה + פותח את שלב 9
+      beliefTxtBtn.addEventListener("click", () => {
+        beliefTxtBtn.classList.add("visited-link");
+        galleryPanel.classList.add("hidden");
+        terminalLog.classList.remove("hidden", "granted-msg", "lost-msg", "lost-hidden", "lost-visible", "manifest-mode");
+        terminalLog.textContent = BELIEF_TEXT;
+        nameRitualBox.classList.remove("hidden");
+        vibrate(30);
+      });
+
+      // שלבים 9–10: שליחת השם -> שמירה ב-localStorage, הסתרת belief.txt לנצח -> ברכה + כפתור "זירוז הגאולה"
+      function handleScreenNameSubmit() {
+        const name = screenNameInput.value.trim();
+        if (!name) return;
+        savedScreenName = name;
+        localStorage.setItem(screenNameKey, name);
+        localStorage.setItem(beliefDoneKey, "1");
+
+        nameRitualBox.classList.add("hidden");
+        beliefTxtBtn.classList.add("hidden");
+        oldIndex.classList.add("hidden");
+        galleryPanel.classList.add("hidden");
+        terminalLog.classList.remove("hidden");
+        terminalLog.textContent = `ברוכים הבאים, ${name}, כולנו חלק מבני האור עכשיו. גן העדן מובטח לכולנו, אין סיבה לעבור גלגול מחילות.`;
+        accelerateWrap.classList.remove("hidden");
+        vibrate(80);
+      }
+
+      screenNameBtn.addEventListener("click", handleScreenNameSubmit);
+      screenNameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleScreenNameSubmit();
+      });
+
+      // שלב 11: כפתור "זירוז הגאולה" -> מפעיל את גלגול המחילות (BSOD - 4.5s) -> חוזר לאינדקס האחרון + הודעה חדשה מעליו
+      accelerateBtn.addEventListener("click", async () => {
+        accelerateWrap.classList.add("hidden");
+        terminalLog.classList.add("hidden");
+        vibrate(100);
+
+        tunnelOverlay.classList.add("active");
+        await sleep(4500);
+
+        tunnelOverlay.classList.remove("active");
+        giantScreen.classList.add("active");
+        vibrate(140);
+        await sleep(950);
+
+        giantScreen.classList.remove("active");
+
+        voicemailBtn.classList.add("hidden");
+        beliefTxtBtn.classList.add("hidden");
+        galleryFolderBtn.classList.remove("hidden");
+        oldIndex.classList.remove("hidden");
+        finalNewMsgBtn.classList.remove("hidden");
+      });
+
+      // שלבים 12–13: לחיצה על ההודעה החדשה -> "[שם], עקוב אחריי" -> לחיצות רפאים על הגלריה -> קישור מחוק -> Forbidden משתנה ונשאר נגיש לנצח
+      async function ghostClickEl(el, delayBefore = 650, delayAfter = 450) {
+        await sleep(delayBefore);
+        el.classList.add("ghost-hit");
+        vibrate(40);
+        playBeep(90, 0.06);
+        await sleep(220);
+        el.click();
+        await sleep(200);
+        el.classList.remove("ghost-hit");
+        await sleep(delayAfter);
+      }
+
+      finalNewMsgBtn.addEventListener("click", async () => {
+        finalNewMsgBtn.classList.add("hidden");
+        terminalLog.classList.remove("hidden", "granted-msg", "manifest-mode");
+        terminalLog.textContent = `${savedScreenName || "מועמד"}, עקוב אחריי`;
+        vibrate([60, 40, 100]);
+
+        await ghostClickEl(galleryFolderBtn, 1100, 600);
+
+        const deletedFileBtn = galleryList.querySelector('[data-deleted="true"]');
+        if (deletedFileBtn) {
+          await ghostClickEl(deletedFileBtn, 800, 700);
+        }
+
+        const forbiddenEl = galleryViewer.querySelector(".gallery-viewer-err");
+        if (forbiddenEl) {
+          await sleep(750);
+          forbiddenEl.classList.add("ghost-hit");
+          vibrate([90, 40, 120]);
+          playBeep(60, 0.14);
+          await sleep(320);
+          forbiddenEl.classList.remove("ghost-hit");
+          forbiddenEl.classList.add("mutated");
+          forbiddenEl.textContent = "הגישה הוענקה";
+          localStorage.setItem(forbiddenUnlockedKey, "1");
+        }
+      });
+
+      function buildGallery() {
+        galleryList.innerHTML = "";
+        GALLERY_FILES.forEach((file) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gallery-file";
+          if (file.deleted) btn.setAttribute("data-deleted", "true");
+          btn.innerHTML = `<span>${file.name}</span><span class="gallery-file-size">${file.size}</span>`;
+          btn.addEventListener("click", () => {
+            galleryViewer.classList.remove("hidden");
+            if (file.deleted) {
+              if (isForbiddenUnlocked()) {
+                galleryViewer.innerHTML = `<div class="gallery-viewer-err mutated">הגישה הוענקה</div>`;
+              } else {
+                galleryViewer.innerHTML = `<div class="gallery-viewer-err">403 Forbidden</div>`;
+              }
+            } else {
+              galleryViewer.innerHTML = `<img src="${file.src}" alt="${file.name}" />`;
+            }
+          });
+          galleryList.appendChild(btn);
+        });
+      }
+
+      galleryFolderBtn.addEventListener("click", () => {
+        galleryFolderBtn.classList.add("visited-link");
+        terminalLog.classList.add("hidden");
+        buildGallery();
+        galleryViewer.classList.add("hidden");
+        galleryPanel.classList.remove("hidden");
+        vibrate(30);
+      });
+
+      galleryCloseBtn.addEventListener("click", () => {
+        galleryPanel.classList.add("hidden");
+        galleryViewer.innerHTML = "";
+        galleryViewer.classList.add("hidden");
+        terminalLog.classList.remove("hidden");
+      });
+
+      async function typeIntoLog(line, speed = 25) {
+        for (const ch of line) {
+          terminalLog.textContent += ch;
+          await sleep(speed);
+        }
+        terminalLog.textContent += "\n";
+        vibrate(15);
+      }
+
+      async function runProcessingSequence(headerWord) {
+        if (headerWord) {
+          await typeMessage(headerWord, 110, 120);
+          await sleep(550);
+        } else {
+          twEl.innerHTML = "";
+          twEl.classList.add("hidden");
+        }
+
+        if (isManifestDestroyed()) {
+          twEl.innerHTML = "";
+          twEl.classList.add("hidden");
+          terminalLog.classList.add("lost-msg", "lost-visible");
+          terminalLog.textContent = "איבדת משהו?";
+          showArchiveIndex();
+          return;
+        }
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("he-IL");
+        const timeStr = now.toLocaleTimeString("he-IL");
+        const platform = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+          ? "iOS"
+          : /Android/i.test(navigator.userAgent)
+          ? "Android"
+          : "Desktop";
+
+        const lines = [
+          "> שולח מידע...",
+          "> טוען נתונים...",
+          "> מוודא את פרטי המועמד...",
+          `> תאריך: ${dateStr}`,
+          `> שעה: ${timeStr}`,
+          `> סוג מכשיר: ${platform}`,
+          `> מספר כניסה: #${visits}`,
+          "> סטטוס: אומת בהצלחה."
+        ];
+
+        for (const line of lines) {
+          await typeIntoLog(line, 22);
+          await sleep(240);
+        }
+
+        await sleep(900);
+        for (let i = 0; i < 3; i++) {
+          await typeIntoLog("< טוען.....", 55);
+          await sleep(420);
+        }
+
+        vibrate([120, 40, 160]);
+        twEl.innerHTML = "";
+        twEl.classList.add("hidden");
+        terminalLog.textContent = "";
+        terminalLog.classList.add("manifest-mode");
+
+        await sleep(300);
+
+        manifestRowObjs = [];
+        for (const item of MANIFEST_ITEMS) {
+          const row = document.createElement("div");
+          row.className = "manifest-line";
+          terminalLog.appendChild(row);
+          manifestRowObjs.push({ el: row, item });
+
+          const scrambled = scrambleText(item.text);
+          for (let i = 0; i < scrambled.length; i += 3) {
+            row.textContent += scrambled.slice(i, i + 3);
+            await sleep(12);
+          }
+          await sleep(40);
+        }
+
+        sigilImg.classList.add("sigil-red");
+        holdStatus.textContent = "0/100";
+        holdBarFill.style.width = "0%";
+        holdUi.classList.remove("hidden");
+        canDecode = true;
+        vibrate([60, 40, 100]);
+      }
+
+      async function decodeLine(el, target) {
+        const len = target.length;
+        for (let locked = 0; locked <= len; locked += 2) {
+          let out = target.slice(0, locked);
+          for (let i = locked; i < len; i++) {
+            const ch = target[i];
+            out += (ch === " " || ch === "," || ch === "." || ch === "\"" || ch === "'")
+              ? ch
+              : CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
+          }
+          el.textContent = out;
+          await sleep(22);
+        }
+        el.textContent = target;
+        el.classList.add("decoded");
+        vibrate(12);
+      }
+
+      async function triggerFullDecode() {
+        if (isDecoding) return;
+        isDecoding = true;
+        canDecode = false;
+        stopHoldTimer();
+        holdUi.classList.add("hidden");
+        sigilImg.classList.remove("sigil-holding");
+        vibrate([120, 40, 180]);
+
+        for (let i = 0; i < manifestRowObjs.length; i++) {
+          const { el, item } = manifestRowObjs[i];
+          await decodeLine(el, item.text);
+          await sleep(160);
+        }
+
+        sigilImg.classList.remove("sigil-red");
+        consentBox.classList.remove("hidden");
+        vibrate([60, 40, 120]);
+      }
+
+      function stopHoldTimer() {
+        if (holdTimer) {
+          clearInterval(holdTimer);
+          holdTimer = null;
+        }
+      }
+
+      function startHold(e) {
+        if (!canDecode || isDecoding) return;
+        e.preventDefault();
+        isHolding = true;
+        sigilImg.classList.add("sigil-holding");
+        stopHoldTimer();
+
+        if (holdProgress < 4) {
+          holdProgress = 4;
+          holdBarFill.style.width = `${holdProgress}%`;
+          holdStatus.textContent = `${holdProgress}/100`;
+        }
+        vibrate(35);
+        playBeep(55, 0.09);
+
+        let tickCount = 0;
+
+        holdTimer = setInterval(() => {
+          tickCount++;
+
+          if (isHolding) {
+            const shouldAdvance = holdProgress < 35 ? true : (tickCount % 2 === 0);
+
+            if (shouldAdvance) {
+              holdProgress = Math.min(100, holdProgress + (holdProgress < 35 ? 2 : 1));
+              holdBarFill.style.width = `${holdProgress}%`;
+              holdStatus.textContent = `${holdProgress}/100`;
+
+              if (holdProgress % 12 === 0) {
+                vibrate(25);
+                playBeep(55, 0.09);
+              }
+
+              if (holdProgress >= 100) {
+                triggerFullDecode();
+              }
+            }
+          } else {
+            holdProgress = Math.max(0, holdProgress - 2);
+            holdBarFill.style.width = `${holdProgress}%`;
+            holdStatus.textContent = `${holdProgress}/100`;
+            if (holdProgress <= 0) {
+              stopHoldTimer();
+            }
+          }
+        }, 35);
+      }
+
+      function endHold() {
+        if (!canDecode || isDecoding) return;
+        isHolding = false;
+        sigilImg.classList.remove("sigil-holding");
+      }
+
+      sigilImg.addEventListener("pointerdown", startHold);
+      window.addEventListener("pointerup", endHold);
+      window.addEventListener("pointercancel", endHold);
+      sigilImg.addEventListener("contextmenu", (e) => {
+        if (canDecode) e.preventDefault();
+      });
+
+      // מחיקת הצופן (תו אחד כל 26ms) -> "הגישה אושרה" -> פתיחת הגלריה ו-belief.txt
+      async function selfDestructManifestBackward() {
+        if (isDestroyed) return;
+        isDestroyed = true;
+        localStorage.setItem(manifestDestroyedKey, "1");
+
+        terminalLog.classList.add("signal-loss");
+        await sleep(500);
+
+        for (let i = manifestRowObjs.length - 1; i >= 0; i--) {
+          const row = manifestRowObjs[i].el;
+          if (!row.isConnected) continue;
+          while (row.textContent.length > 0) {
+            row.textContent = row.textContent.slice(0, -1);
+            await sleep(26);
+          }
+          await sleep(150);
+          row.remove();
+        }
+
+        terminalLog.classList.remove("signal-loss", "manifest-mode");
+        terminalLog.classList.add("granted-msg");
+        terminalLog.textContent = "הגישה אושרה";
+        vibrate([80, 40, 80]);
+
+        localStorage.setItem(galleryUnlockedKey, "1");
+        voicemailBtn.classList.add("hidden");
+        galleryFolderBtn.classList.remove("hidden");
+        if (!isBeliefDone()) {
+          beliefTxtBtn.classList.remove("hidden");
+        }
+      }
+
+      const voicemailAudio = document.getElementById("voicemailAudio");
+      const audioStatus = document.getElementById("audioStatus");
+
+      voicemailBtn.addEventListener("click", () => {
+        vibrate([450, 40, 450, 40, 450, 40, 450, 40, 500]);
+
+        voicemailBtn.classList.add("visited-link");
+        voicemailBtn.classList.add("playing");
+        voicemailBtn.disabled = true;
+        audioStatus.classList.remove("hidden");
+        audioStatus.textContent = "משמיע הקלטה...";
+
+        selfDestructManifestBackward();
+
+        voicemailAudio.play().catch(() => {
+          audioStatus.textContent = "משמיע הקלטה... (דמו – טרם הועלה voicemail.mp3)";
+          setTimeout(() => {
+            voicemailBtn.classList.remove("playing");
+            voicemailBtn.disabled = false;
+            audioStatus.textContent = "ההודעה הסתיימה.";
+          }, 4000);
+        });
+      });
+
+      voicemailAudio.addEventListener("ended", () => {
+        voicemailBtn.classList.remove("playing");
+        voicemailBtn.disabled = false;
+        audioStatus.textContent = "ההודעה הסתיימה.";
+      });
+    }
+
+    const copyToast = document.getElementById("copyToast");
+    function showCopyToast() {
+      copyToast.classList.remove("hidden");
+      vibrate([30, 30, 30]);
+      setTimeout(() => copyToast.classList.add("hidden"), 2200);
+    }
+
+    document.addEventListener("copy", (e) => {
+      e.preventDefault();
+      if (e.clipboardData) {
+        e.clipboardData.setData("text/plain", COPY_PAYLOAD);
+      }
+      showCopyToast();
+    });
+  </script>
+</body>
+</html>
