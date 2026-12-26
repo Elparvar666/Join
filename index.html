@@ -517,6 +517,73 @@
       transition: all 0.12s ease;
     }
 
+    /* === שכבת הסרטון coordi.mp4 + אימות מספרים === */
+    .coordi-modal {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 10002;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .coordi-inner {
+      width: 100%;
+      max-width: 460px;
+      border: 1px solid var(--line);
+      background: #050805;
+      padding: 16px;
+    }
+
+    .coordi-video {
+      width: 100%;
+      max-height: 55vh;
+      background: #000;
+      border: 1px solid var(--line);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .coordi-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .coordi-inputs input {
+      margin-bottom: 0;
+      direction: ltr;
+    }
+
+    .coordi-error {
+      color: #ff3333;
+      font-size: 0.85rem;
+      min-height: 1.2em;
+      margin-top: 8px;
+    }
+
+    /* === שכבת Google Maps === */
+    .map-frame {
+      width: 100%;
+      height: 300px;
+      border: 1px solid var(--neon);
+      margin-bottom: 12px;
+      background: #000;
+    }
+
+    .map-link-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -805,6 +872,40 @@
 </head>
 <body>
 
+  <!-- שכבת הסרטון coordi.mp4 + קלט מספרים (נפתח 2 שניות אחרי "הגישה הוענקה") -->
+  <div id="coordiModal" class="coordi-modal hidden">
+    <div class="coordi-inner">
+      <video id="coordiVideo" class="coordi-video" src="coordi.mp4" loop playsinline controls></video>
+      <div class="coordi-inputs">
+        <input type="text" id="coordiNum1" autocomplete="off" inputmode="decimal" placeholder="X" />
+        <input type="text" id="coordiNum2" autocomplete="off" inputmode="decimal" placeholder="Y" />
+      </div>
+      <button type="button" id="coordiSubmitBtn" class="next-btn">המשך</button>
+      <div id="coordiError" class="coordi-error"></div>
+    </div>
+  </div>
+
+  <!-- שכבת Google Maps שמופיעה אחרי הקלדת המספרים הנכונים -->
+  <div id="mapModal" class="coordi-modal hidden">
+    <div class="coordi-inner">
+      <iframe
+        id="mapFrame"
+        class="map-frame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=32.0519790,34.7728650&z=16&output=embed">
+      </iframe>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=32.0519790,34.7728650"
+        target="_blank"
+        rel="noopener"
+        class="next-btn map-link-btn">
+        פתח בגוגל מאפס
+      </a>
+      <button type="button" id="mapCloseBtn" class="gallery-close-btn">[close]</button>
+    </div>
+  </div>
+
   <!-- שכבת "לא לשחק באש" (כניסה 2) -->
   <div id="fireMsgModal" class="fire-msg-modal hidden">
     <div id="fireMsgText" class="fire-msg-text"></div>
@@ -993,12 +1094,13 @@
       ].join("\n")
     ];
 
-    const visitKey = "alpervar_cult_visits";
-    const manifestDestroyedKey = "alpervar_manifest_destroyed";
-    const galleryUnlockedKey = "alpervar_gallery_unlocked";
-    const screenNameKey = "alpervar_screen_name";
-    const beliefDoneKey = "alpervar_belief_done";
-    const forbiddenUnlockedKey = "alpervar_forbidden_unlocked";
+    const visitKey = "elparvar_cult_visits";
+    const manifestDestroyedKey = "elparvar_manifest_destroyed";
+    const galleryUnlockedKey = "elparvar_gallery_unlocked";
+    const screenNameKey = "elparvar_screen_name";
+    const beliefDoneKey = "elparvar_belief_done";
+    const forbiddenUnlockedKey = "elparvar_forbidden_unlocked";
+    const voicemailStatusDoneKey = "elparvar_voicemail_status_done";
 
     let visits = parseInt(localStorage.getItem(visitKey) || "0", 10) + 1;
     localStorage.setItem(visitKey, String(visits));
@@ -1083,6 +1185,76 @@
       const yyyy = d.getFullYear();
       return `leaked_${dd}${mm}${yyyy}`;
     }
+
+    // === ניהול סרטון coordi.mp4 + אימות מספרים + מפה ===
+    const coordiModal = document.getElementById("coordiModal");
+    const coordiVideo = document.getElementById("coordiVideo");
+    const coordiNum1 = document.getElementById("coordiNum1");
+    const coordiNum2 = document.getElementById("coordiNum2");
+    const coordiSubmitBtn = document.getElementById("coordiSubmitBtn");
+    const coordiError = document.getElementById("coordiError");
+    const mapModal = document.getElementById("mapModal");
+    const mapCloseBtn = document.getElementById("mapCloseBtn");
+
+    function openCoordiAfterDelay() {
+      setTimeout(() => {
+        coordiError.textContent = "";
+        coordiNum1.value = "";
+        coordiNum2.value = "";
+        coordiModal.classList.remove("hidden");
+        coordiVideo.currentTime = 0;
+        coordiVideo.play().catch(() => {});
+        vibrate([60, 40, 80]);
+      }, 2000);
+    }
+
+    function checkCoordiNumbers() {
+      const v1 = coordiNum1.value.trim();
+      const v2 = coordiNum2.value.trim();
+
+      let a = v1;
+      let b = v2;
+      if (!b && (v1.includes(",") || /\s+/.test(v1))) {
+        const parts = v1.split(/[,\s]+/).filter(Boolean);
+        if (parts.length >= 2) {
+          a = parts[0];
+          b = parts[1];
+        }
+      }
+
+      const n1 = parseFloat(a);
+      const n2 = parseFloat(b);
+
+      const isMatch =
+        Number.isFinite(n1) &&
+        Number.isFinite(n2) &&
+        Math.abs(n1 - 32.051979) < 0.000001 &&
+        Math.abs(n2 - 34.772865) < 0.000001;
+
+      if (isMatch) {
+        coordiVideo.pause();
+        coordiVideo.currentTime = 0;
+        coordiModal.classList.add("hidden");
+        coordiError.textContent = "";
+        vibrate([80, 40, 120]);
+        mapModal.classList.remove("hidden");
+      } else {
+        coordiError.textContent = "שגיאה";
+        vibrate([80, 40, 80]);
+        playBeep(220, 0.12);
+      }
+    }
+
+    coordiSubmitBtn.addEventListener("click", checkCoordiNumbers);
+    coordiNum1.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkCoordiNumbers();
+    });
+    coordiNum2.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkCoordiNumbers();
+    });
+    mapCloseBtn.addEventListener("click", () => {
+      mapModal.classList.add("hidden");
+    });
 
     // === הכנת מנהרת גלגול המחילות (גרסת BSOD) ===
     const tunnelOverlay = document.getElementById("tunnel-overlay");
@@ -1503,7 +1675,7 @@
         finalNewMsgBtn.classList.remove("hidden");
       });
 
-      // שלבים 12–13: לחיצה על ההודעה החדשה -> "[שם], עקוב אחריי" -> לחיצות רפאים על הגלריה -> קישור מחוק -> Forbidden משתנה ונשאר נגיש לנצח
+      // שלבים 12–13: לחיצה על ההודעה החדשה -> "[שם], עקוב אחריי" -> לחיצות רפאים על הגלריה -> קישור מחוק -> "הגישה הוענקה" -> אחרי 2 שניות סרטון coordi.mp4
       async function ghostClickEl(el, delayBefore = 650, delayAfter = 450) {
         await sleep(delayBefore);
         el.classList.add("ghost-hit");
@@ -1540,6 +1712,7 @@
           forbiddenEl.classList.add("mutated");
           forbiddenEl.textContent = "הגישה הוענקה";
           localStorage.setItem(forbiddenUnlockedKey, "1");
+          openCoordiAfterDelay();
         }
       });
 
@@ -1556,6 +1729,7 @@
             if (file.deleted) {
               if (isForbiddenUnlocked()) {
                 galleryViewer.innerHTML = `<div class="gallery-viewer-err mutated">הגישה הוענקה</div>`;
+                openCoordiAfterDelay();
               } else {
                 galleryViewer.innerHTML = `<div class="gallery-viewer-err">403 Forbidden</div>`;
               }
@@ -1814,23 +1988,35 @@
       const voicemailAudio = document.getElementById("voicemailAudio");
       const audioStatus = document.getElementById("audioStatus");
 
+      if (localStorage.getItem(voicemailStatusDoneKey) === "1") {
+        audioStatus.classList.add("hidden");
+        audioStatus.textContent = "";
+      }
+
       voicemailBtn.addEventListener("click", () => {
         vibrate([450, 40, 450, 40, 450, 40, 450, 40, 500]);
 
         voicemailBtn.classList.add("visited-link");
         voicemailBtn.classList.add("playing");
         voicemailBtn.disabled = true;
-        audioStatus.classList.remove("hidden");
-        audioStatus.textContent = "משמיע הקלטה...";
+
+        if (localStorage.getItem(voicemailStatusDoneKey) !== "1") {
+          audioStatus.classList.remove("hidden");
+          audioStatus.textContent = "משמיע הקלטה...";
+
+          setTimeout(() => {
+            audioStatus.classList.add("hidden");
+            audioStatus.textContent = "";
+            localStorage.setItem(voicemailStatusDoneKey, "1");
+          }, 9000);
+        }
 
         selfDestructManifestBackward();
 
         voicemailAudio.play().catch(() => {
-          audioStatus.textContent = "משמיע הקלטה... (דמו – טרם הועלה voicemail.mp3)";
           setTimeout(() => {
             voicemailBtn.classList.remove("playing");
             voicemailBtn.disabled = false;
-            audioStatus.textContent = "ההודעה הסתיימה.";
           }, 4000);
         });
       });
@@ -1838,7 +2024,6 @@
       voicemailAudio.addEventListener("ended", () => {
         voicemailBtn.classList.remove("playing");
         voicemailBtn.disabled = false;
-        audioStatus.textContent = "ההודעה הסתיימה.";
       });
     }
 
