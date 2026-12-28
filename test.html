@@ -877,8 +877,8 @@
     <div class="coordi-inner">
       <video id="coordiVideo" class="coordi-video" src="coordi.mp4" loop playsinline controls></video>
       <div class="coordi-inputs">
-        <input type="text" id="coordiNum1" autocomplete="off" inputmode="decimal" placeholder="הקלד מספר 1..." />
-        <input type="text" id="coordiNum2" autocomplete="off" inputmode="decimal" placeholder="הקלד מספר 2..." />
+        <input type="text" id="coordiNum1" autocomplete="off" inputmode="decimal" placeholder="X" />
+        <input type="text" id="coordiNum2" autocomplete="off" inputmode="decimal" placeholder="Y" />
       </div>
       <button type="button" id="coordiSubmitBtn" class="next-btn">המשך</button>
       <div id="coordiError" class="coordi-error"></div>
@@ -1100,6 +1100,7 @@
     const screenNameKey = "elparvar_screen_name";
     const beliefDoneKey = "elparvar_belief_done";
     const forbiddenUnlockedKey = "elparvar_forbidden_unlocked";
+    const voicemailStatusDoneKey = "elparvar_voicemail_status_done";
 
     let visits = parseInt(localStorage.getItem(visitKey) || "0", 10) + 1;
     localStorage.setItem(visitKey, String(visits));
@@ -1211,7 +1212,6 @@
       const v1 = coordiNum1.value.trim();
       const v2 = coordiNum2.value.trim();
 
-      // תומך גם במקרה שהמשתמש הדביק את שני המספרים בשדה הראשון עם פסיק/רווח
       let a = v1;
       let b = v2;
       if (!b && (v1.includes(",") || /\s+/.test(v1))) {
@@ -1988,23 +1988,35 @@
       const voicemailAudio = document.getElementById("voicemailAudio");
       const audioStatus = document.getElementById("audioStatus");
 
+      if (localStorage.getItem(voicemailStatusDoneKey) === "1") {
+        audioStatus.classList.add("hidden");
+        audioStatus.textContent = "";
+      }
+
       voicemailBtn.addEventListener("click", () => {
         vibrate([450, 40, 450, 40, 450, 40, 450, 40, 500]);
 
         voicemailBtn.classList.add("visited-link");
         voicemailBtn.classList.add("playing");
         voicemailBtn.disabled = true;
-        audioStatus.classList.remove("hidden");
-        audioStatus.textContent = "משמיע הקלטה...";
+
+        if (localStorage.getItem(voicemailStatusDoneKey) !== "1") {
+          audioStatus.classList.remove("hidden");
+          audioStatus.textContent = "משמיע הקלטה...";
+
+          setTimeout(() => {
+            audioStatus.classList.add("hidden");
+            audioStatus.textContent = "";
+            localStorage.setItem(voicemailStatusDoneKey, "1");
+          }, 9000);
+        }
 
         selfDestructManifestBackward();
 
         voicemailAudio.play().catch(() => {
-          audioStatus.textContent = "משמיע הקלטה... (דמו – טרם הועלה voicemail.mp3)";
           setTimeout(() => {
             voicemailBtn.classList.remove("playing");
             voicemailBtn.disabled = false;
-            audioStatus.textContent = "ההודעה הסתיימה.";
           }, 4000);
         });
       });
@@ -2012,7 +2024,6 @@
       voicemailAudio.addEventListener("ended", () => {
         voicemailBtn.classList.remove("playing");
         voicemailBtn.disabled = false;
-        audioStatus.textContent = "ההודעה הסתיימה.";
       });
     }
 
